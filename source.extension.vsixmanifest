@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PackageManifest Version="2.0.0" xmlns="http://schemas.microsoft.com/developer/vsx-schema/2011" xmlns:d="http://schemas.microsoft.com/developer/vsx-schema-design/2011">
+  <Metadata>
+    <Identity Id="DisableHelpTipsUIVS2026.6b1e2c7a-3d4f-4a8b-9c2e-1f5a7d9b0c31" Version="1.0.13" Language="en-US" Publisher="DisableHelpTipsUIVS2026" />
+    <DisplayName>Hide Coding Hints</DisplayName>
+    <Description xml:space="preserve">Practice coding without help. One click hides the editor hints in every language. The next click puts your own settings back exactly as they were.
+
+HOW TO USE
+Click the bulb on the Standard toolbar, or use Extensions &gt; Hide Coding Hints:
+• Yellow bulb: Practice Mode is OFF, hints are visible.
+• Grey bulb: Practice Mode is ON, hints are hidden.
+
+In Extensions &gt; Hide Coding Hints, tick what gets hidden:
+• Member list (auto list members)
+• Parameter information
+• Quick Info tooltips on hover
+• Inlay hints
+• AI ghost-text (Copilot / IntelliCode)
+• C# / VB completion triggers
+
+SAFE FOR YOUR SETTINGS
+Your settings are saved before anything changes, and the save survives a VS restart. If hints ever stay off, use Extensions &gt; Hide Coding Hints &gt; Reset hints to Visual Studio defaults.
+
+Ctrl+Space still opens completion when you ask for it. Error squiggles, Quick Actions and Copilot Chat are never touched.</Description>
+    <License>LICENSE</License>
+    <ReleaseNotes>ReleaseNotes.txt</ReleaseNotes>
+    <Icon>Resources\ExtensionIcon.png</Icon>
+    <PreviewImage>Resources\PreviewImage.png</PreviewImage>
+  </Metadata>
+  <Installation>
+    <InstallationTarget Id="Microsoft.VisualStudio.Community" Version="[17.0,19.0)">
+      <ProductArchitecture>amd64</ProductArchitecture>
+    </InstallationTarget>
+    <InstallationTarget Id="Microsoft.VisualStudio.Community" Version="[17.0,19.0)">
+      <ProductArchitecture>arm64</ProductArchitecture>
+    </InstallationTarget>
+  </Installation>
+  <Prerequisites>
+    <Prerequisite Id="Microsoft.VisualStudio.Component.CoreEditor" Version="[17.0,)" DisplayName="Visual Studio core editor" />
+  </Prerequisites>
+  <Assets>
+    <Asset Type="Microsoft.VisualStudio.VsPackage" d:Source="Project" d:ProjectName="%CurrentProject%" Path="|%CurrentProject%;PkgdefProjectOutputGroup|" />
+  </Assets>
+</PackageManifest>

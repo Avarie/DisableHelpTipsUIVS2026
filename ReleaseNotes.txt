@@ -1,0 +1,110 @@
+HIDE CODING HINTS - Practice Mode for Visual Studio
+===================================================
+
+Practice writing code from memory, the way you would in an interview, an exam or a
+whiteboard session. One click hides the editor "helping hints" in every language;
+the next click restores your own settings exactly as they were.
+
+
+HOW TO USE
+----------
+On the Standard toolbar there is one bulb button. The same switch and the list
+of hints to hide are in the main menu: Extensions > Hide Coding Hints.
+
+  Yellow bulb  = Practice Mode is OFF. Hints are visible (normal Visual Studio).
+                 Click it to turn Practice Mode ON.
+  Grey bulb    = Practice Mode is ON. Hints are hidden.
+                 Click it to turn Practice Mode OFF and get your hints back.
+
+Hover over the bulb, or open the Extensions menu, to see the current state.
+The status bar at the bottom of Visual Studio shows what was changed, for example:
+  "Practice mode ON: hints hidden (42 settings changed)."
+
+
+CHOOSING WHAT GETS HIDDEN
+-------------------------
+Open Extensions > Hide Coding Hints. Every ticked item is hidden by Practice Mode;
+unticked items are never touched. All items are ticked by default and your
+choices are remembered.
+
+  Member list (auto list members)
+      The completion list that pops up while you type, in every language.
+
+  Parameter information
+      The pop-up that shows a method's parameters after you type "(".
+
+  Quick Info tooltips
+      The tooltip that appears when you hover over a symbol.
+
+  Inlay hints
+      The grey parameter names and types shown inside your code.
+
+  AI ghost-text (Copilot / IntelliCode)
+      The grey "suggested code" text. It is switched to manual, so it only
+      appears when you explicitly ask for it.
+
+  C# / VB completion triggers
+      Extra C# and Visual Basic settings that open the completion list while
+      typing letters, after deleting, and inside argument lists.
+
+You can change the ticks while Practice Mode is ON. The change applies straight
+away: ticking an item hides it now, unticking it restores it now.
+
+
+YOUR SETTINGS ARE SAFE
+----------------------
+* Before anything is changed, the current value of every setting is saved.
+* Turning Practice Mode OFF puts back exactly what was saved.
+* Every click switches. If a setting cannot be restored, the status bar says
+  so; then use Reset hints to Visual Studio defaults (see below).
+* Settings that were already off before Practice Mode stay off.
+* The saved values survive closing or crashing Visual Studio. Next time the
+  grey bulb is shown and one click restores everything.
+
+Tip: turn Practice Mode OFF before uninstalling the extension. Otherwise your
+hints stay hidden. If hints ever stay off, use Extensions > Hide Coding Hints >
+Reset hints to Visual Studio defaults.
+
+
+WHAT IS NOT TOUCHED
+-------------------
+* Ctrl+Space still opens the completion list when you ask for it.
+* Error squiggles, the light bulb / Quick Actions menu and Copilot Chat
+  keep working as usual.
+
+
+GOOD TO KNOW
+------------
+* No restart is needed. If a hint still shows in a file that was already
+  open, close and reopen that file.
+* Copilot "next edit suggestions" have no on/off setting, so they may
+  still appear.
+* Works best in Visual Studio 2026. It also installs on Visual Studio 2022,
+  where only the settings that version has are changed.
+
+
+VERSION HISTORY
+---------------
+1.0.13 Fix: one bulb on the Standard toolbar, every click switches it. Yellow = hints ON,
+       grey = hints OFF. The bulb is part of the extension's toolbar definition; old
+       bulbs that earlier versions added to the toolbar are removed automatically.
+       A click always switches, even if a setting could not be restored (then use Reset).
+1.0.12 Fix: the bulb could stop switching after a restart. Both bulbs are now placed
+       once and never removed; the extension only shows one and hides the other.
+1.0.11 Bulb tooltip shows the state: "Practice Mode: Disabled" (yellow) /
+       "Practice Mode: Enabled" (grey).
+1.0.10 Fix: the bulb can no longer disappear from the toolbar (new bulb is added
+       before the old one is removed).
+1.0.9  Fix: restore never loses saved settings (retries on failure). New command:
+       Extensions > Hide Coding Hints > Reset hints to Visual Studio defaults.
+1.0.8  Toolbar bulb renamed: "Enable Practice Mode" / "Disable Practice Mode".
+1.0.7  Fix: exactly ONE bulb on the toolbar at any time - yellow (OFF) or grey (ON).
+1.0.5  Fix: only ONE bulb on the toolbar (pressed = ON). Switch and hint list moved
+       to the main menu: Extensions > Hide Coding Hints.
+1.0.4  Fix: clicking the bulb now switches it between yellow (OFF) and grey (ON).
+       The list of hints to hide is in the small "Hints" menu next to the bulb.
+1.0.3  Detailed description and these notes in the Extension Manager.
+1.0.2  One compact switch: yellow bulb (OFF) / grey bulb (ON), state shown in
+       the tooltip. The list of hints to hide opens from the arrow next to it.
+1.0.1  New icon in the Extension Manager.
+1.0.0  First release.

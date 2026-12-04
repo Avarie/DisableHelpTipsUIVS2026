@@ -1,0 +1,156 @@
+<?xml version="1.0" encoding="utf-8"?>
+<CommandTable xmlns="http://schemas.microsoft.com/VisualStudio/2005-10-18/CommandTable" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <Extern href="stdidcmd.h" />
+  <Extern href="vsshlids.h" />
+
+  <!--
+    ONE switch on the Standard toolbar (and in Extensions > Hide Coding Hints), with two faces in the same place:
+      yellow bulb (HintsOnId)  = hints ENABLED  -> click disables them
+      grey bulb   (HintsOffId) = hints DISABLED -> click enables them
+    Menu: BeforeQueryStatus makes exactly one face visible (DynamicVisibility).
+    Toolbar: VS ignores DynamicVisibility on main toolbars (verified in VS 2026), so the package hides the
+    other face with CommandBarControl.Visible (PracticeModeCommand.SyncToolbar). Nothing is added at runtime.
+  -->
+  <Commands package="guidPackage">
+
+    <Menus>
+      <!-- Extensions > Hide Coding Hints -->
+      <Menu guid="guidCommandSet" id="ExtensionsSubMenu" priority="0x0100" type="Menu">
+        <Parent guid="guidCommandSet" id="ExtensionsMenuGroup" />
+        <Strings>
+          <ButtonText>Hide Coding Hints</ButtonText>
+          <CommandName>Hide Coding Hints</CommandName>
+        </Strings>
+      </Menu>
+    </Menus>
+
+    <Groups>
+      <!-- Standard toolbar: the switch -->
+      <Group guid="guidCommandSet" id="ToolbarGroup" priority="0xF000">
+        <Parent guid="guidSHLMainMenu" id="IDM_VS_TOOL_STANDARD" />
+      </Group>
+      <!-- Main menu: Extensions -->
+      <Group guid="guidCommandSet" id="ExtensionsMenuGroup" priority="0x0100">
+        <Parent guid="guidSHLMainMenu" id="IDM_VS_MENU_EXTENSIONS" />
+      </Group>
+      <!-- Extensions > Hide Coding Hints: the switch -->
+      <Group guid="guidCommandSet" id="SwitchGroup" priority="0x0100">
+        <Parent guid="guidCommandSet" id="ExtensionsSubMenu" />
+      </Group>
+      <!-- Extensions > Hide Coding Hints: which hints the switch controls -->
+      <Group guid="guidCommandSet" id="CategoryGroup" priority="0x0200">
+        <Parent guid="guidCommandSet" id="ExtensionsSubMenu" />
+      </Group>
+      <!-- Extensions > Hide Coding Hints: safety net -->
+      <Group guid="guidCommandSet" id="ResetGroup" priority="0x0300">
+        <Parent guid="guidCommandSet" id="ExtensionsSubMenu" />
+      </Group>
+    </Groups>
+
+    <Buttons>
+      <!-- Hints ENABLED: yellow bulb. Click = disable hints. -->
+      <Button guid="guidCommandSet" id="HintsOnId" priority="0x0100" type="Button">
+        <Parent guid="guidCommandSet" id="ToolbarGroup" />
+        <Icon guid="guidImages" id="bulbOn" />
+        <CommandFlag>DynamicVisibility</CommandFlag>
+        <Strings>
+          <ButtonText>Hints: ON (click to disable)</ButtonText>
+          <ToolTipText>Hints: ON - click to disable</ToolTipText>
+          <CanonicalName>.Extensions.HideCodingHints.DisableHints</CanonicalName>
+          <LocCanonicalName>.Extensions.HideCodingHints.DisableHints</LocCanonicalName>
+        </Strings>
+      </Button>
+      <!-- Hints DISABLED: grey bulb. Click = enable hints. -->
+      <Button guid="guidCommandSet" id="HintsOffId" priority="0x0101" type="Button">
+        <Parent guid="guidCommandSet" id="ToolbarGroup" />
+        <Icon guid="guidImages" id="bulbOff" />
+        <CommandFlag>DynamicVisibility</CommandFlag>
+        <CommandFlag>DefaultInvisible</CommandFlag>
+        <Strings>
+          <ButtonText>Hints: OFF (click to enable)</ButtonText>
+          <ToolTipText>Hints: OFF - click to enable</ToolTipText>
+          <CanonicalName>.Extensions.HideCodingHints.EnableHints</CanonicalName>
+          <LocCanonicalName>.Extensions.HideCodingHints.EnableHints</LocCanonicalName>
+        </Strings>
+      </Button>
+
+      <!-- Hint types controlled by the switch -->
+      <Button guid="guidCommandSet" id="CatMemberList" priority="0x0100" type="Button">
+        <Parent guid="guidCommandSet" id="CategoryGroup" />
+        <Strings><ButtonText>Member list (auto list members)</ButtonText></Strings>
+      </Button>
+      <Button guid="guidCommandSet" id="CatParameterInfo" priority="0x0101" type="Button">
+        <Parent guid="guidCommandSet" id="CategoryGroup" />
+        <Strings><ButtonText>Parameter information</ButtonText></Strings>
+      </Button>
+      <Button guid="guidCommandSet" id="CatQuickInfo" priority="0x0102" type="Button">
+        <Parent guid="guidCommandSet" id="CategoryGroup" />
+        <Strings><ButtonText>Quick Info tooltips</ButtonText></Strings>
+      </Button>
+      <Button guid="guidCommandSet" id="CatInlayHints" priority="0x0103" type="Button">
+        <Parent guid="guidCommandSet" id="CategoryGroup" />
+        <Strings><ButtonText>Inlay hints</ButtonText></Strings>
+      </Button>
+      <Button guid="guidCommandSet" id="CatAiCompletions" priority="0x0104" type="Button">
+        <Parent guid="guidCommandSet" id="CategoryGroup" />
+        <Strings><ButtonText>AI ghost-text (Copilot / IntelliCode)</ButtonText></Strings>
+      </Button>
+      <Button guid="guidCommandSet" id="CatCompletionTriggers" priority="0x0105" type="Button">
+        <Parent guid="guidCommandSet" id="CategoryGroup" />
+        <Strings><ButtonText>C# / VB completion triggers</ButtonText></Strings>
+      </Button>
+
+      <!-- Safety net: all hint settings back to Visual Studio defaults, hints ON -->
+      <Button guid="guidCommandSet" id="ResetId" priority="0x0100" type="Button">
+        <Parent guid="guidCommandSet" id="ResetGroup" />
+        <Strings>
+          <ButtonText>Reset hints to Visual Studio defaults</ButtonText>
+          <CanonicalName>.Extensions.HideCodingHints.ResetToDefaults</CanonicalName>
+          <LocCanonicalName>.Extensions.HideCodingHints.ResetToDefaults</LocCanonicalName>
+        </Strings>
+      </Button>
+    </Buttons>
+
+    <Bitmaps>
+      <!-- 32x16 strip: [lit bulb][powered-off bulb] -->
+      <Bitmap guid="guidImages" href="Resources\PracticeIcons.png" usedList="bulbOn, bulbOff" />
+    </Bitmaps>
+  </Commands>
+
+  <!-- The same switch also in Extensions > Hide Coding Hints -->
+  <CommandPlacements>
+    <CommandPlacement guid="guidCommandSet" id="HintsOnId" priority="0x0100">
+      <Parent guid="guidCommandSet" id="SwitchGroup" />
+    </CommandPlacement>
+    <CommandPlacement guid="guidCommandSet" id="HintsOffId" priority="0x0101">
+      <Parent guid="guidCommandSet" id="SwitchGroup" />
+    </CommandPlacement>
+  </CommandPlacements>
+
+  <Symbols>
+    <GuidSymbol name="guidPackage" value="{a3c5e7f9-1b2d-4e6f-8a0c-2d4f6a8b0c1e}" />
+    <GuidSymbol name="guidCommandSet" value="{c7e9a1b3-5d7f-4a2c-9e4b-6f8a0c2e4d6b}">
+      <IDSymbol name="ExtensionsMenuGroup" value="0x1060" />
+      <IDSymbol name="SwitchGroup" value="0x1070" />
+      <IDSymbol name="CategoryGroup" value="0x1040" />
+      <IDSymbol name="ResetGroup" value="0x1080" />
+      <IDSymbol name="ToolbarGroup" value="0x1090" />
+      <IDSymbol name="ExtensionsSubMenu" value="0x1103" />
+      <!-- 0x0100-0x0151 were used by older versions (some were added to the toolbar at runtime): never reuse -->
+      <IDSymbol name="HintsOnId" value="0x0160" />
+      <IDSymbol name="HintsOffId" value="0x0161" />
+      <IDSymbol name="ResetId" value="0x0130" />
+      <!-- 0x0200 + (int)HintCategory -->
+      <IDSymbol name="CatMemberList" value="0x0200" />
+      <IDSymbol name="CatParameterInfo" value="0x0201" />
+      <IDSymbol name="CatQuickInfo" value="0x0202" />
+      <IDSymbol name="CatInlayHints" value="0x0203" />
+      <IDSymbol name="CatAiCompletions" value="0x0204" />
+      <IDSymbol name="CatCompletionTriggers" value="0x0205" />
+    </GuidSymbol>
+    <GuidSymbol name="guidImages" value="{5f1d2b8e-7c3a-4e9f-b6d0-8a2c4e6f1b3d}">
+      <IDSymbol name="bulbOn" value="1" />
+      <IDSymbol name="bulbOff" value="2" />
+    </GuidSymbol>
+  </Symbols>
+</CommandTable>

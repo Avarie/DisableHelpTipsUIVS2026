@@ -1,0 +1,18 @@
+{
+  "$schema": "http://json.schemastore.org/vsix-publish",
+  "categories": [ "coding", "other" ],
+  "identity": {
+    "internalName": "HideCodingHints"
+  },
+  "overview": "overview.md",
+  "assetFiles": [
+    {
+      "pathOnDisk": "Resources/PreviewImage.png",
+      "targetPath": "Resources/PreviewImage.png"
+    }
+  ],
+  "priceCategory": "free",
+  "publisher": "YOUR-PUBLISHER-ID",
+  "private": false,
+  "qna": true
+}
